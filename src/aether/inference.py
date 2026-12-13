@@ -93,6 +93,14 @@ def generate_text(
         if top_k > tokenizer.vocab_size:
             raise ValueError("top_k cannot exceed the tokenizer vocabulary size")
 
+    model_config = getattr(model, "config", None)
+    model_vocab_size = getattr(model_config, "vocab_size", None)
+    if model_vocab_size != tokenizer.vocab_size:
+        raise ValueError(
+            "Model/tokenizer vocabulary mismatch: "
+            f"model has {model_vocab_size}, tokenizer has {tokenizer.vocab_size}"
+        )
+
     generated = tokenizer.encode(prompt)
     if not generated:
         raise ValueError("prompt must contain at least one token")
