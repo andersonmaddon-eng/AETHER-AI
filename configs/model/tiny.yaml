@@ -1,0 +1,22 @@
+# AETHER tiny prototype configuration.
+# Starter values for pipeline development; not a recommended production model.
+# Keep vocab_size synchronized with the tokenizer vocabulary when one is trained.
+
+model:
+  architecture: decoder_only_transformer
+  vocab_size: 8192
+  context_length: 256
+  d_model: 128
+  n_layers: 4
+  n_heads: 4
+  dropout: 0.1
+  bias: false
+
+tokenizer:
+  type: bpe
+  byte_fallback: true
+
+# Device selection should be handled by the runtime so this config
+# remains usable on CPU-only systems and compatible accelerators.
+runtime:
+  device: auto
